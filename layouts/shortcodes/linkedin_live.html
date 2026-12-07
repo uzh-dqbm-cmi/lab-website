@@ -115,6 +115,14 @@
         media.appendChild(cell);
       }
       c.appendChild(media);
+    } else {
+      // No pictures in the feed. Often this is a repost with a comment,
+      // where the feed only has the comment and not the shared post. Fill
+      // the image area with a link, so the tile does not look empty.
+      var box = externalLink(el("a", "li-media li-media-link"), p._url);
+      box.appendChild(el("i", "fab fa-linkedin"));
+      box.appendChild(el("span", null, "View the full post on LinkedIn →"));
+      c.appendChild(box);
     }
 
     var likes = +p.likes_count || 0, comments = +p.comments_count || 0;
